@@ -86,10 +86,10 @@ SkillSection.displayName = "SkillSection";
 
 // --- Static Data (No changes needed) ---
 const SKILLS_SECTIONS = [
-    { icon: <Code className="w-6 h-6" />, title: "Programming Languages", tags: ["C", "C++", "Java", "JavaScript", "Python", "HTML", "CSS"] },
-    { icon: <Layers className="w-6 h-6" />, title: "Frameworks & Libraries", tags: ["React", "Tailwind CSS", "SFML", "NumPy", "Pandas"] },
-    { icon: <Terminal className="w-6 h-6" />, title: "Tools & Platforms", tags: ["Git", "GitHub", "VS Code", "Jupyter Notebook", "Sublime Text"] },
-    { icon: <Sparkles className="w-6 h-6" />, title: "Interests", tags: ["Competitive Programming", "DSA", "Machine Learning", "Web Development"] },
+    { icon: <Code className="w-6 h-6" />, title: "FrontEnd", tags: ["React", "Javascript", "HTML", "CSS", "Tailwind", "react-router"] },
+    { icon: <Terminal className="w-6 h-6" />, title: "Backend", tags: ["Node.js", "Express", "REST API", "JWT", "Electron IPC"] },
+    { icon: <Layers className="w-6 h-6" />, title: "Bases de datos", tags: ["SQLite", "MySQL", "Firebase", "Firestore"] },
+    { icon: <Sparkles className="w-6 h-6" />, title: "Herramientas y otros lenguajes", tags: ["Git", "Github", "Vite", "Electron", "Netlify", "VS Code", "C++", "Python"] },
 ];
 
 
@@ -113,12 +113,12 @@ const SkillsComponent = memo(function Skills() {
         <motion.div variants={itemVariants} className="flex flex-col items-center text-center">
             <h2 className="text-4xl sm:text-5xl font-bold text-center mb-4 flex items-center gap-4 text-foreground">
                 <Settings2 className="w-8 h-8 sm:w-11 sm:h-11 text-primary drop-shadow-sm" />
-                Skills & Interests
+                Tecnologías
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
-                Here you'll find a snapshot of my technical toolkit and passions. I
-                believe in learning by doing, and my skills reflect a blend of academic
-                depth and hands-on project work.
+              Estas son las principales tecnologías con las que desarrollo aplicaciones web y de escritorio. 
+              A lo largo de mi formación y experiencia profesional he trabajado con herramientas que me permiten crear soluciones completas, 
+              desde la interfaz de usuario hasta la gestión de datos.
             </p>
         </motion.div>
         

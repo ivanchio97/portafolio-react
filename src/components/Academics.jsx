@@ -2,19 +2,17 @@ import React, { useMemo, memo } from "react";
 import { GraduationCap } from "lucide-react";
 import { motion } from "framer-motion";
 
-// --- Animation Variants (The "Staggered Entrance" Pattern) ---
-// This container will orchestrate the animation for the whole page
+// --- Animation Variants ---
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15, // Time delay between each child animating in
+      staggerChildren: 0.15,
     },
   },
 };
 
-// This variant will be used by each item in the container
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: {
@@ -27,13 +25,11 @@ const itemVariants = {
   },
 };
 
-
-// --- Child Component (No changes needed) ---
+// ---------- Card ----------
 const EducationCard = memo(({ education }) => {
-  const { logo, alt, title, link, program, year, scoreLabel, score } = education;
+  const { logo, alt, title, link, program, year } = education;
 
   return (
-    // This card is now an item in the list's stagger animation
     <motion.div
       variants={itemVariants}
       className="bg-white/90 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-700 rounded-2xl shadow p-6 flex items-center gap-6"
@@ -47,11 +43,14 @@ const EducationCard = memo(({ education }) => {
           decoding="async"
           width={64}
           height={64}
-          style={{ aspectRatio: "1/1" }}
         />
       </div>
+
       <div className="flex flex-col text-left gap-1">
-        <h3 className="text-lg sm:text-xl font-semibold text-foreground">{title}</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-foreground">
+          {title}
+        </h3>
+
         <a
           href={link}
           target="_blank"
@@ -60,86 +59,139 @@ const EducationCard = memo(({ education }) => {
         >
           {program}
         </a>
-        <div className="text-sm text-muted-foreground mt-2 space-y-1">
+
+        <div className="text-sm text-muted-foreground mt-2">
           <p>
-            <span className="font-medium text-foreground/80">Year:</span> {year}
-          </p>
-          <p>
-            <span className="font-medium text-foreground/80">{scoreLabel}:</span> {score}
+            <span className="font-medium text-foreground/80">
+              Periodo:
+            </span>{" "}
+            {year}
           </p>
         </div>
       </div>
     </motion.div>
   );
 });
+
 EducationCard.displayName = "EducationCard";
 
+// ---------- Datos ----------
 
-// --- Static Data (No changes needed) ---
 const ACADEMICS_DATA = [
   {
-    logo: "/assets/logos/iit_bhu.png",
-    alt: "IIT BHU Logo",
-    title: "Indian Institute of Technology (BHU) Varanasi",
-    link: "https://iitbhu.ac.in/dept/civ",
-    program: "B.Tech in Civil Engineering",
-    year: "2023 – 2027",
-    scoreLabel: "CGPA",
-    score: "8.14 / 10",
-  },
-  {
-    logo: "/assets/logos/sps_rohini.jpg",
-    alt: "SPS Rohini Logo",
-    title: "Sachdeva Public School, Rohini",
-    link: "https://www.spsrohini.com/",
-    program: "CBSE (Class XII - 2022, Class X - 2020)",
-    year: "2022",
-    scoreLabel: "Percentage",
-    score: "Class XII - 92.80%, Class X - 97.00%",
+    logo: "/assets/logos/ut.jfif",
+    alt: "UT Logo",
+    title: "Universidad Tecnológica de Altamira",
+    link: "https://www.utaltamira.edu.mx/ingenieria-en-mecatronica/",
+    program: "Ingeniería en Mecatrónica",
+    year: "2016 - 2020",
   },
 ];
 
+const COURSES_DATA = [
+  {
+    logo: "/assets/logos/codecademy.jpg",
+    alt: "Codecademy",
+    title: "Codecademy",
+    link: "https://www.codecademy.com/profiles/py6323438118/certificates/2682884a0719474f96407efe432fdd87",
+    program: "Frontend Engineer Professional Certification",
+    year: "2026",
+  },
+  {
+    logo: "/assets/logos/scrimba.png",
+    alt: "Scrimba",
+    title: "Scrimba",
+    link: "https://scrimba.com/@ivanchio97:certs;cert2JbLs3qgBCQrDeYKXfuhZpQyyjfQB2swnfaS4D",
+    program: "Advanced React",
+    year: "2025",
+  },
+    {
+    logo: "/assets/logos/coderfy.jfif",
+    alt: "Coderfy",
+    title: "Coderfy",
+    link: "#",
+    program: "Diplomado en Fullstack",
+    year: "2024",
+  },
+];
 
-// --- Main Academics Component ---
+// ---------- Componente ----------
+
 const AcademicsComponent = memo(function Academics() {
   const educationCards = useMemo(
     () =>
       ACADEMICS_DATA.map((education, index) => (
-        <EducationCard key={`${education.title}-${index}`} education={education} />
+        <EducationCard
+          key={`${education.title}-${index}`}
+          education={education}
+        />
+      )),
+    []
+  );
+
+  const courseCards = useMemo(
+    () =>
+      COURSES_DATA.map((course, index) => (
+        <EducationCard
+          key={`${course.title}-${index}`}
+          education={course}
+        />
       )),
     []
   );
 
   return (
     <div className="w-full min-h-[80vh] flex flex-col items-center justify-center px-4 py-12">
-      {/* 1. This is the SINGLE animation container for the whole page. */}
-      {/* It uses `animate`, not `whileInView`, for guaranteed execution. */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
         className="flex flex-col items-center w-full"
       >
-        {/* Item 1: The header text block */}
-        <motion.div variants={itemVariants} className="flex flex-col items-center text-center">
-            <h2 className="text-4xl sm:text-5xl font-bold text-center mb-4 flex items-center gap-4 text-foreground">
-                <GraduationCap className="w-8 h-8 sm:w-11 sm:h-11 text-primary drop-shadow-sm" />
-                Education
-            </h2>
-            <motion.p variants={itemVariants} className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
-                My academic journey has been a blend of rigorous learning and practical
-                application, spanning general academics and engineering. Here are the
-                institutions and milestones that have shaped my foundation.
-            </motion.p>
+        {/* Título principal */}
+        <motion.div
+          variants={itemVariants}
+          className="flex flex-col items-center text-center"
+        >
+          <h2 className="text-4xl sm:text-5xl font-bold mb-12 flex items-center gap-4 text-foreground">
+            <GraduationCap className="w-8 h-8 sm:w-11 sm:h-11 text-primary drop-shadow-sm" />
+            Formación
+          </h2>
         </motion.div>
 
-        {/* Item 2: The entire list of education cards */}
-        <motion.div
-          variants={containerVariants} // It's also a container for its own children
-          className="w-full max-w-2xl flex flex-col gap-8"
-        >
-          {educationCards}
-        </motion.div>
+        <div className="w-full max-w-2xl flex flex-col gap-8">
+
+          {/* Formación académica */}
+          <motion.h3
+            variants={itemVariants}
+            className="text-2xl font-semibold text-foreground"
+          >
+            Formación académica
+          </motion.h3>
+
+          <motion.div
+            variants={containerVariants}
+            className="flex flex-col gap-6"
+          >
+            {educationCards}
+          </motion.div>
+
+          {/* Formación complementaria */}
+          <motion.h3
+            variants={itemVariants}
+            className="text-2xl font-semibold text-foreground mt-8"
+          >
+            Formación complementaria
+          </motion.h3>
+
+          <motion.div
+            variants={containerVariants}
+            className="flex flex-col gap-6"
+          >
+            {courseCards}
+          </motion.div>
+
+        </div>
       </motion.div>
     </div>
   );

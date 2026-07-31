@@ -1,6 +1,7 @@
-import { Github, Linkedin, Mail, FileText, GraduationCap } from "lucide-react";
+import { Github, Linkedin, Mail, FileText, GraduationCap, MapPin, Code } from "lucide-react";
 import { motion } from "framer-motion";
 import { useMemo, memo } from "react";
+import {Link} from 'react-router-dom'
 
 // Memoized social link component
 const SocialLink = memo(({ href, icon, title, className }) => (
@@ -26,33 +27,32 @@ Tag.displayName = "Tag";
 
 const SOCIAL_LINKS = [
   {
-    href: "https://github.com/shashank2401",
+    href: "https://github.com/ivanchio97",
     icon: <Github className="w-5 h-5" />,
     title: "GitHub",
   },
   {
-    href: "https://www.linkedin.com/in/shashankraj2401/",
+    href: "https://www.linkedin.com/in/ivanchio97/",
     icon: <Linkedin className="w-5 h-5" />,
     title: "LinkedIn",
   },
   {
-    href: "mailto:shashankraj0124@gmail.com",
+    href: "mailto:ing.ivanchio@gmail.com",
     icon: <Mail className="w-5 h-5" />,
     title: "Email",
   },
 ];
 
 const TAGS = [
-  "Competitive Programming",
-  "Data Structures",
-  "Algorithms",
-  "C++",
-  "Problem Solving",
-  "Web Development",
+  "React",
+  "Node.js",
+  "SQLite",
+  "Electron",
+  "Javascript",
+  "Express",
 ];
 
-const RESUME_URL =
-  "https://drive.google.com/file/d/1FIq3CNO73-M9GXjIhZAYo49gQGxgmudO/view?usp=sharing";
+const RESUME_URL = "/cv_2026.pdf";
 
 export default memo(function About() {
   const socialLinksElements = useMemo(
@@ -92,7 +92,7 @@ export default memo(function About() {
           aria-label="Profile photo of Shashank Raj"
         >
           <img
-            src="/assets/MyPhotograph.png"
+            src="/assets/yo.png"
             alt="Shashank Raj"
             loading="lazy"
             decoding="async"
@@ -111,31 +111,25 @@ export default memo(function About() {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-200/50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 mb-4">
             <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
             <span className="text-sm font-semibold text-primary uppercase tracking-wide">
-              About Me
+              Sobre mi
             </span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl font-bold leading-tight mb-3 text-foreground text-center md:text-left">
-            Hi, I'm{" "}
+            Hola!, soy{" "}
             <span className="bg-gradient-to-r from-neutral-800 via-neutral-700 to-neutral-600 dark:from-white dark:via-neutral-300 dark:to-neutral-400 bg-clip-text text-transparent">
-              Shashank Raj
+              Iván Chío
             </span>
           </h1>
 
           <div className="flex items-center justify-center md:justify-start gap-2 text-muted-foreground text-sm mb-2">
-            <GraduationCap className="w-4 h-4" />
-            <span>IIT (BHU) Varanasi</span>
+            <MapPin className="w-4 h-4" />
+            <span>Tamaulipas, México</span>
           </div>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl mb-4 text-center md:text-left">
-            I'm a passionate student with a strong interest in{" "}
-            <span className="text-foreground font-medium">
-              competitive programming
-            </span>{" "}
-            and tackling challenging problems. I love crafting efficient
-            solutions and exploring new technologies. My journey in tech
-            combines rigorous academic training with hands-on project
-            experience.
+            Ingeniero en Mecatrónica con experiencia desarrollando aplicaciones web y de escritorio utilizando 
+            React, Node.js, Electron y SQLite. Busco incorporarme como desarrollador frontend o full stack junior.
           </p>
 
           <div className="flex flex-wrap gap-2 mb-4 justify-center md:justify-start">
@@ -151,8 +145,17 @@ export default memo(function About() {
               className="inline-flex items-center gap-2 px-4 h-11 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:scale-105 transition-all"
             >
               <FileText className="w-4 h-4" />
-              Resume
+              Curriculum Vitae
             </a>
+
+            <Link
+            to="/projects"
+              className="inline-flex items-center gap-2 px-4 h-11 rounded-xl border border-neutral-300 !text-white bg-black dark:!text-black dark:!border-none dark:bg-white hover:shadow-md"
+            >
+              <Code className="w-4 h-4" />
+              Ver Proyectos
+            </Link>
+
           </div>
         </motion.div>
       </div>

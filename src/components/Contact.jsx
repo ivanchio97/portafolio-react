@@ -81,7 +81,7 @@ function ContactComponent() {
     const data = Object.fromEntries(formData.entries());
 
     try {
-      const response = await fetch("https://formspree.io/f/mldnaeeb", {
+      const response = await fetch("https://formspree.io/f/xqerorlg", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -90,18 +90,18 @@ function ContactComponent() {
       if (response.ok) {
         setFormState({
           status: "success",
-          message: "Thank you! Your message has been sent successfully.",
+          message: "El mensaje se ha enviado correctamente.",
         });
         e.target.reset();
         setTimeout(() => setFormState({ status: "idle", message: "" }), 5000);
       } else {
         const errorData = await response.json();
-        throw new Error(errorData.error || "Failed to send message");
+        throw new Error(errorData.error || "Error al enviar el mensaje");
       }
     } catch (error) {
       setFormState({
         status: "error",
-        message: "An error occurred. Please try again or email me directly.",
+        message: "Ha ocurrido un error. Por favor contactame directamente.",
       });
       setTimeout(() => setFormState({ status: "idle", message: "" }), 5000);
     }
@@ -120,23 +120,23 @@ function ContactComponent() {
               <span className="inline-flex items-center justify-center gap-3">
                 {/* THE FIX: Applying a responsive 'top' utility for perfect alignment */}
                 <Mail className="w-7 h-7 sm:w-9 sm:h-9 text-primary drop-shadow-sm flex-shrink-0 relative top-px sm:top-0.5" />
-                <span>Contact</span>
+                <span>Contacto</span>
               </span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mt-4">
-                Whether you want to discuss a project, ask a question, or just say hello, I’d love to hear from you. Fill out the form below or email me directly. Let’s connect!
+              Gracias por visitar mi portafolio. Si deseas conocer más sobre mi experiencia, colaborar en un proyecto o ponerte en contacto por una oportunidad profesional, puedes utilizar el formulario o escribirme directamente por correo.
             </p>
         </motion.div>
 
         <motion.div variants={itemVariants}>
           <a
-            href="mailto:shashankraj0124@gmail.com"
+            href="ing.ivanchio@gmail.com"
             className="flex justify-center items-center gap-2 text-primary text-lg font-medium hover:underline transition-colors duration-200"
             target="_blank"
             rel="noopener noreferrer"
           >
             <Mail className="w-5 h-5" />
-            shashankraj0124@gmail.com
+            ing.ivanchio@gmail.com
           </a>
         </motion.div>
 
@@ -152,15 +152,15 @@ function ContactComponent() {
           </AnimatePresence>
           
           <motion.div variants={itemVariants}>
-            <Input type="text" name="name" placeholder="Your Name" required disabled={formState.status === "loading"} className="text-foreground disabled:opacity-50" />
+            <Input type="text" name="name" placeholder="Nombre o Empresa" required disabled={formState.status === "loading"} className="text-foreground disabled:opacity-50" />
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <Input type="email" name="email" placeholder="Your Email" required disabled={formState.status === "loading"} className="text-foreground disabled:opacity-50" />
+            <Input type="email" name="email" placeholder="Correo electrónico" required disabled={formState.status === "loading"} className="text-foreground disabled:opacity-50" />
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <Textarea rows={4} name="message" placeholder="Your Message" required disabled={formState.status === "loading"} className="resize-y text-foreground disabled:opacity-50" />
+            <Textarea rows={4} name="message" placeholder="Mensaje" required disabled={formState.status === "loading"} className="resize-y text-foreground disabled:opacity-50" />
           </motion.div>
 
           <motion.div variants={itemVariants}>
@@ -168,11 +168,11 @@ function ContactComponent() {
               {formState.status === "loading" ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  Sending...
+                  Enviando...
                 </>
               ) : (
                 <>
-                  Send Message <Send className="w-4 h-4" />
+                  Enviar mensaje <Send className="w-4 h-4" />
                 </>
               )}
             </Button>

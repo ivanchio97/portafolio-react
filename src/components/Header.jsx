@@ -17,12 +17,11 @@ const headerVariants = {
 };
 
 const navLinks = [
-  { to: "/about", label: "About" },
-  { to: "/skills", label: "Skills" },
-  { to: "/academics", label: "Education" },
-  { to: "/projects", label: "Projects" },
-  { to: "/cp", label: "CP" },
-  { to: "/contact", label: "Contact" },
+  { to: "/about", label: "Sobre mi" },
+  { to: "/skills", label: "Tecnologías" },
+  { to: "/academics", label: "Formación" },
+  { to: "/projects", label: "Proyectos" },
+  { to: "/contact", label: "Contacto" },
 ];
 
 const Header = memo(({ toggleTheme, currentTheme, onHamburgerClick }) => {
@@ -46,7 +45,7 @@ const Header = memo(({ toggleTheme, currentTheme, onHamburgerClick }) => {
     >
       {/* THE FIX: Changed Link to point to "/" */}
       <Link to="/" className="text-2xl sm:text-3xl font-extrabold text-primary tracking-wide select-none hover:opacity-80 transition">
-        Shashank Raj
+        Iván Chío
       </Link>
 
       <nav className="hidden min-[935px]:flex gap-2 sm:gap-4 md:gap-6 items-center">
